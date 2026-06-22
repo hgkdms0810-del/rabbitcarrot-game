@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>당근 밭 뽑기 대작전</title>
+  <link rel="stylesheet" href="cyber_minesweeper.css">
+</head>
+<body>
+  <div class="shell">
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">COZY CARROT FARM</p>
+        <h1>당근 밭 뽑기 대작전</h1>
+      </div>
+      <button class="ghost-btn" id="pauseBtn" type="button">멈춤</button>
+    </header>
+
+    <section class="hud" aria-label="게임 정보">
+      <div class="hud-item"><span>조심 표시</span><strong id="virusCount">8</strong></div>
+      <div class="hud-item"><span>시간</span><strong id="timeCount">00:00</strong></div>
+      <div class="hud-item"><span>점수</span><strong id="scoreCount">0</strong></div>
+      <div class="hud-item"><span>뽑은 당근</span><strong id="comboCount">0</strong></div>
+      <div class="hud-item"><span>밭 크기</span><strong id="difficultyLabel">작은 밭</strong></div>
+    </section>
+
+    <main class="game-layout">
+      <aside class="side-panel">
+        <h2>농장 도구</h2>
+        <button class="skill-btn" id="scanBtn" type="button">
+          <span>강아지 킁킁</span>
+          <small>S / 근처가 위험한지 봐요</small>
+        </button>
+        <button class="skill-btn" id="shieldBtn" type="button">
+          <span>울타리 방패</span>
+          <small>D / 토끼 한 번 막기</small>
+        </button>
+        <button class="skill-btn" id="empBtn" type="button">
+          <span>병아리 콕콕</span>
+          <small>F / 좋은 당근 하나 찾기</small>
+        </button>
+
+        <div class="terminal">
+          <h2>농장 일지</h2>
+          <p id="consoleText">당근 밭이 기다리는 중이에요. 썩은 당근만 조심하세요.</p>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="board" id="board" aria-label="당근 밭 뽑기 보드"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="screen is-visible" id="menuScreen">
+    <div class="modal">
+      <p class="eyebrow">CARROT PULLING DAY</p>
+      <h2>당근 밭 뽑기</h2>
+      <p class="story">당근 잎만 보고 하나씩 뽑아보세요. 평범한 당근은 점수, 황금 당근은 큰 보너스! 하지만 썩은 당근을 뽑으면 무서운 토끼가 튀어나옵니다.</p>
+
+      <label class="field">
+        난이도
+        <select id="difficultySelect">
+          <option value="rookie">작은 밭 - 6x6 / 썩은 당근 5 / 황금 당근 2</option>
+          <option value="hacker">보통 밭 - 8x8 / 썩은 당근 8 / 황금 당근 4</option>
+          <option value="elite">큰 밭 - 10x10 / 썩은 당근 12 / 황금 당근 6</option>
+        </select>
+      </label>
+
+      <div class="menu-actions">
+        <button id="startBtn" type="button">당근 뽑기 시작</button>
+        <button id="howBtn" type="button">놀이 방법</button>
+        <button id="rankingBtn" type="button">당근 랭킹</button>
+        <button id="settingsBtn" type="button">설정</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="infoScreen">
+    <div class="modal">
+      <h2 id="infoTitle">놀이 방법</h2>
+      <div class="info-body" id="infoBody"></div>
+      <button id="closeInfoBtn" type="button">돌아가기</button>
+    </div>
+  </div>
+
+  <div class="screen" id="resultScreen">
+    <div class="modal result">
+      <p class="eyebrow" id="resultKicker">FARM STATUS</p>
+      <h2 id="resultTitle">당근 수확 완료</h2>
+      <p id="resultText"></p>
+      <button id="resultRestartBtn" type="button">다시 돌보기</button>
+      <button id="resultMenuBtn" class="secondary" type="button">메인 메뉴</button>
+    </div>
+  </div>
+
+  <div class="flash" id="flash"></div>
+  <script src="cyber_minesweeper.js"></script>
+</body>
+</html>
